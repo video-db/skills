@@ -14,7 +14,7 @@ VideoDB runs video work on its servers: ingest, understand, index, search, clip,
 | Clips, highlight reels, vertical cuts, MP4s | `video-clips` |
 | Transcripts, subtitles, translation | `video-subtitles` |
 | Music, overlays, captions, compositions | `video-edit` |
-| Cameras, live streams, meetings, screen capture | `video-live` |
+| Server-side live streams, desktop-only screen/audio capture | `video-live` |
 
 ## Which path
 
@@ -25,6 +25,16 @@ VideoDB runs video work on its servers: ingest, understand, index, search, clip,
 The SDK path is also the only path for code, scripts, notebooks, desktop capture and sandbox compute, which the connector does not do. Talking to the user: never write "index", "indexed" or "indexing" in a reply; say "searchable".
 
 Long connector jobs return `status: processing`. The reply carries an `output_url` and names the tool to poll (`poll_with`, or `retry_with` on older servers). Call that tool with the `output_url` until it is `done`; several `processing` replies in a row are normal (a 10-minute YouTube upload takes about five), and a `done` reply with an empty result means poll once more. Never re-run the write; that starts a second job.
+
+Desktop screen/audio capture requires a local desktop app/recorder on macOS or Windows with an agent running on that computer. It is unavailable through web/mobile chat or the hosted connector. Meeting-recorder bots are outside this plugin's supported workflows; do not invoke them or implement meeting-bot recording through the SDK.
+
+## Account changes and capture
+
+The hosted server and SDK can upload media, create hosted playback/download links, send webhook callbacks and alerts, and permanently delete media, collections and analysis data. Processing and running streams or compute can consume account credits. See the README's server capabilities disclosure for the scope of these operations.
+
+Before deletion, establish the exact resource and scope the user authorized; deleting a collection removes its contents, and deleting stored media or analysis cannot be undone. Before sending callbacks or sharing output, establish the intended destination and content. Send product feedback only when the user authorizes sending it to the VideoDB team, and omit personal details, transcripts and file contents.
+
+For any live monitoring or desktop/audio capture, load `skills/video-live/SKILL.md` and follow its notice and consent requirements before calling tools or running code. Do not start capture until the user has established authorization, prior notice to affected people and their consent. These instructions do not automatically notify participants or verify consent.
 
 ## Outputs
 
