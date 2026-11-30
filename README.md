@@ -24,9 +24,10 @@ The plugin connects to the hosted VideoDB MCP server at `https://mcp.videodb.io/
 
 - **Upload and create:** send media URLs and processing requests to VideoDB, import video, audio and images, and create clips, transcripts, analysis and collections. The Python SDK can also upload local files.
 - **Publish and share:** create hosted playback, player and download links for media and rendered results. Sharing these links gives recipients a way to view or download the output; only share content with its owner's permission.
+- **Change access:** switch collections between public and private (`create_collection` and `update_collection` with `is_public`). Making a collection public changes who can view it.
 - **Send:** send event alerts and job callbacks to webhook URLs you supply (`create_rtstream_alert` and tools with `callback_url`). These can disclose detected events and job results to the receiving service. Where available, `submit_feedback` sends a description of your issue to the VideoDB team; exclude personal details, transcripts and file contents.
 - **Delete:** permanently delete videos, audio, images, entire collections and their contents, scene/search indexes and stored analysis (`delete_video`, `delete_audio`, `delete_image`, `delete_collection`, `delete_scene_index`, `delete_index`, `delete_understanding`). `remove_video_storage` deletes original video bytes while retaining its record, indexes and transcripts. These deletions cannot be undone.
-- **Use paid resources:** processing, live streams and compute can consume your VideoDB account credits. Running streams and compute may continue accruing charges until stopped. Credit purchases and subscription changes are handled in the VideoDB console.
+- **Use paid resources:** processing, live streams and GPU sandbox compute can consume your VideoDB account credits. A sandbox started with `create_sandbox` bills for its runtime until `stop_sandbox` runs, and a running stream bills until it is stopped. Credit purchases and subscription changes are handled in the VideoDB console.
 - **Monitor live streams:** VideoDB servers ingest and analyze a camera or stream URL you provide (RTSP, RTMP or HLS). The hosted connector can start this from web, desktop or mobile chat; it does not access your local webcam. The stream must be reachable by VideoDB.
 - **Capture on desktop only:** capture desktop screens, microphones and system audio using a local desktop app/recorder and the Python SDK on macOS or Windows. A coding agent must run locally with access to that recorder. Web/mobile chat and the hosted MCP connector cannot capture your desktop, and installing a chat desktop app alone does not enable capture. Captured content is sent to VideoDB for storage and processing.
 
@@ -41,9 +42,9 @@ The plugin instructions require the agent to establish that notice and consent a
 | **Claude** (web, desktop, mobile), Cowork, Claude Code | [Add to Claude](https://claude.ai/customize/plugins/id/52e93c02-c63f-4724-9716-d283e23e64e3%40anthropic-plugin-directory), one click, log in to VideoDB when asked | The skills below plus the VideoDB connector. Paste a YouTube link and ask. No install, no API key. |
 | **ChatGPT** | [Add to ChatGPT](https://videodb.io/chatgpt?ref=skills), one click, log in to VideoDB when asked | The VideoDB tools in your ChatGPT conversations. Paste a YouTube link and ask. No install, no API key. |
 | **Any other MCP client** (Cursor, Claude Code, MCP Inspector, your own agent) | Connect `https://mcp.videodb.io/mcp` | Tools over your VideoDB account: upload, transcribe, subtitle, search, ask, clip, reframe, compose, live streams. |
-| **A coding agent with a shell** (Claude Code, Cursor, Codex, Copilot, others) | `npx skills add video-db/skills` | The skills teach the agent the VideoDB Python SDK, so it can write and run code: everything the connector does, plus local files, sandbox compute and desktop capture. |
+| **A coding agent with a shell** (Claude Code, Cursor, Codex, Copilot, others) | `npx skills add video-db/skills` | The skills teach the agent the VideoDB Python SDK, so it can write and run code: everything the connector does, plus local files and desktop capture. |
 
-A free VideoDB account comes with $20 of credits, no credit card: [console.videodb.io](https://console.videodb.io).
+A free VideoDB account comes with $10 of credits, no credit card: [console.videodb.io](https://console.videodb.io).
 
 ## Add to Claude
 
@@ -113,7 +114,7 @@ export VIDEO_DB_API_KEY=<your-key>     # or VIDEO_DB_API_KEY=<your-key> in .env
 | Timeline edits: music, overlays, captions, transitions | ✓ | ✓ |
 | Transcode, and smart reframe that keeps the subject in frame | ✓ | ✓ |
 | Live streams (RTSP, RTMP, HLS) with alerts | ✓ | ✓ |
-| Open-weight models on sandbox compute | | ✓ |
+| Open-weight models on sandbox compute | ✓ | ✓ |
 | Desktop screen, mic and system audio capture | | ✓ Desktop apps only: local recorder on macOS or Windows |
 
 Every result comes back as a playable stream link (built-in CDN) or a download.

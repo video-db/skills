@@ -1,7 +1,7 @@
 {
   "name": "videodb",
   "displayName": "VideoDB",
-  "description": "Edit, clip, subtitle and search videos. The VideoDB server uploads media, creates shareable playback/download links, sends webhook alerts and feedback, and can permanently delete media, collections and analysis data. Processing uses account credits. Desktop screen/audio capture requires a local desktop app on macOS or Windows; it is unavailable through web/mobile chat or the hosted connector. Live monitoring and capture require prior notice and consent.",
+  "description": "Edit, clip, subtitle and search videos. The VideoDB server uploads media, creates shareable playback/download links, switches collections between public and private, sends webhook alerts and feedback, and can permanently delete media, collections and analysis data. Processing and GPU sandbox compute use account credits. Desktop screen/audio capture requires a local desktop app on macOS or Windows; it is unavailable through web/mobile chat or the hosted connector. Live monitoring and capture require prior notice and consent.",
   "version": "1.5.2",
   "keywords": [
     "video",
