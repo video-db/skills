@@ -441,7 +441,7 @@ rtstream.stop_transcript(engine=None)
 |--------|-------|-------|
 | `language` | `videodb>=0.5.3` | Older name for `language_code`. Passing both with different values raises `ValueError` |
 | `language_code`, `model_name`, `speaker_labels`, `max_speakers` | `videodb>=0.5.4` | Speaker labels work on `pro`, and on `standard` for en, es, fr, de, pt, it or no language |
-| `keyterms` | `videodb>=0.5.5` | Up to 100 strings of at most 50 characters. Only with `model_name="pro"` |
+| `keyterms` | `videodb>=0.5.5` | Up to 100 strings of at most 50 characters. Only with `model_name="pro"`. No extra charge |
 
 To change the model, speaker labels or key terms on a running transcription, call `rtstream.stop_transcript()` and start it again. Starting with different options while it runs returns an error.
 

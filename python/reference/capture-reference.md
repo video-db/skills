@@ -409,7 +409,7 @@ async for ev in client.events():
 |-------|---------|
 | `recording-live` | The live streams are ready (`videodb>=0.5.5`). Start does not mean live |
 | `recording-notice` | A condition to show the user. `payload["code"]` is `LOW_STORAGE`, `STORAGE_STOPPED`, `MIC_SILENT`, `AUDIO_IDLE` or `LIVE_UNAVAILABLE`; `payload["active"]` is `False` when it clears |
-| `meeting-detected` / `meeting-ended` | A camera or another app's microphone came into use, or stopped |
+| `meeting-detected` / `meeting-ended` | A camera is in use or another app has used a microphone for 10 seconds, or both stopped for 15 seconds. Microphone detection needs macOS 14+ or Windows |
 | `processing-progress` | `percent` and `etaSeconds` while the video is prepared |
 | `processing-complete` | The video is ready: `payload["result"]["videoId"]` |
 | `processing-failed` | `retrying: True` means delivery keeps trying |
