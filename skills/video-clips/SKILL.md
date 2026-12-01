@@ -17,7 +17,7 @@ Every cut is a long job: the call returns `status: processing`. The reply carrie
 
 ## With the connector tools
 
-**Get the video.** First `search_videos_by_title(query)` with the video's title or the link's words; reuse the `m-` id if it is already in the account instead of uploading again. Otherwise, for a YouTube link or public URL, `upload_media(url)` and poll until `done`; note the `m-` id and `length`. Local files cannot come through the connector; the user uploads at https://console.videodb.io and shares the `m-` id.
+**Get the video.** First `search_videos_by_title(query)` with the video's title or the link's words; reuse the `m-` id if it is already in the account instead of uploading again. Otherwise, for a YouTube link or public URL, `upload_media(url)` and poll until `done`; note the `m-` id and `length`. Local files cannot come through the connector; the user uploads at https://console.videodb.io and shares the `m-` id. If the upload fails with `live_video`, the link is a stream that is live now: offer to connect it with `connect_rtstream` (video-live) instead. `video_too_long` means it is over the account's upload limit, 5 hours by default; say so and suggest a shorter video.
 
 | The user wants | Call |
 |---|---|

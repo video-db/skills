@@ -17,7 +17,7 @@ Long jobs return `status: processing`. The reply carries an `output_url` and nam
 
 ## With the connector tools
 
-**Get the video.** First `search_videos_by_title(query)`; reuse the `m-` id if the video is already in the account. Otherwise, for a YouTube link or public URL, `upload_media(url)` and poll until `done`; note the `m-` id. Local files cannot come through the connector; the user uploads at https://console.videodb.io and shares the `m-` id.
+**Get the video.** First `search_videos_by_title(query)`; reuse the `m-` id if the video is already in the account. Otherwise, for a YouTube link or public URL, `upload_media(url)` and poll until `done`; note the `m-` id. Local files cannot come through the connector; the user uploads at https://console.videodb.io and shares the `m-` id. If the upload fails with `live_video`, the link is a stream that is live now: offer to connect it with `connect_rtstream` (video-live) instead. `video_too_long` means it is over the account's upload limit, 5 hours by default; say so and suggest a shorter video.
 
 **Transcript.** `generate_transcript(media_id)` (add `language_code` if the speech is not English), poll until `done`, then `get_transcript(media_id, timestamped=true, segmenter="sentence")` for sentence timestamps, or `timestamped=false` for plain text. The default segmenter is one segment per word and timestamped output is capped at 2000 segments, so pass `segmenter="sentence"` or `start` and `end` for long media. The transcript job result also carries text and a word list, but the list is truncated; read the transcript with `get_transcript`.
 

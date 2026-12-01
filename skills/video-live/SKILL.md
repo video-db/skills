@@ -1,6 +1,6 @@
 ---
 name: video-live
-description: "Live video and screen recording. Use when the user wants to connect a camera or live stream (RTSP, RTMP, HLS), watch it for an event and get alerted, search or play back what a stream showed, join and record a Zoom, Google Meet or Teams meeting that is happening now, or record their desktop screen and audio and get a summary or searchable timeline of that session. A recording that already exists as a file is a normal video: use video-search to ask about it."
+description: "Live video and screen recording. Use when the user wants to connect a camera or live stream (RTSP, RTMP, HLS, or a YouTube video that is live right now), watch it for an event and get alerted, search or play back what a stream showed, join and record a Zoom, Google Meet or Teams meeting that is happening now, or record their desktop screen and audio and get a summary or searchable timeline of that session. A recording that already exists as a file is a normal video: use video-search to ask about it."
 ---
 
 # Live streams, meetings and screen capture
@@ -16,7 +16,7 @@ Talking to the user: never write "index", "indexed" or "indexing" in a reply; sa
 
 ## With the connector tools
 
-**Connect a camera or stream.** `connect_rtstream(url="rtsp://...", name="Lobby cam")` registers an RTSP, RTMP or HLS feed and starts ingesting. Note the `rts-` id. `set_rtstream_status(rtstream_id, action="stop")` stops it; streams bill while they run, so stop when the user is done.
+**Connect a camera or stream.** `connect_rtstream(url="rtsp://...", name="Lobby cam")` registers an RTSP, RTMP or HLS feed, or a YouTube Live URL (paid plans; Free returns `pro_plan_required`), and starts ingesting. A YouTube video that is live now cannot go through `upload_media`. Note the `rts-` id. `set_rtstream_status(rtstream_id, action="stop")` stops it; streams bill while they run, so stop when the user is done.
 
 **Watch for an event and alert.**
 
