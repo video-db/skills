@@ -114,7 +114,7 @@ for rts in rtstreams:
 | `rtstream.list_scene_indexes()` | `List[RTStreamSceneIndex]` | **(v1)** List all scene indexes on the stream |
 | `rtstream.get_scene_index(index_id)` | `RTStreamSceneIndex` | **(v1)** Get a specific scene index |
 | `rtstream.search(query, ...)` | `RTStreamSearchResult` | Search indexed content |
-| `rtstream.start_transcript(ws_connection_id, engine, language)` | `dict` | Start live transcription; `language` is an ISO 639-1 code (`videodb>=0.5.3`), omit to auto-detect |
+| `rtstream.start_transcript(ws_connection_id, engine, language, language_code, model_name, speaker_labels, max_speakers, keyterms)` | `dict` | Start live transcription. `language_code` is an ISO 639-1 code, omit to auto-detect. `model_name` is `"standard"` or `"pro"`. See [Transcription](#transcription) for the options and the SDK version each needs |
 | `rtstream.get_transcript(page, page_size, start, end, since)` | `dict` | Get transcript pages |
 | `rtstream.stop_transcript(engine)` | `dict` | Stop transcription |
 
@@ -411,7 +411,16 @@ Real-time transcription via WebSocket:
 rtstream.start_transcript(
     ws_connection_id=ws_id,
     engine=None,  # optional, defaults to "assemblyai"
-    language="es",  # optional ISO 639-1 code (videodb>=0.5.3); omit to auto-detect
+    language_code="es",  # optional ISO 639-1 code; omit to auto-detect
+)
+
+# More accurate model, speakers labelled, names spelled as given
+rtstream.start_transcript(
+    language_code="es",
+    model_name="pro",          # "standard" (default) or "pro"
+    speaker_labels=True,       # each record and word carries `speaker` ("A", "B", ...)
+    max_speakers=5,            # 1-10, needs speaker_labels
+    keyterms=["Pedraz", "Biedma", "AEMET"],  # needs model_name="pro"
 )
 
 # Get transcript pages (with optional filters)
@@ -427,6 +436,15 @@ transcript = rtstream.get_transcript(
 # Stop transcription
 rtstream.stop_transcript(engine=None)
 ```
+
+| Option | Needs | Notes |
+|--------|-------|-------|
+| `language` | `videodb>=0.5.3` | Older name for `language_code`. Passing both with different values raises `ValueError` |
+| `language_code`, `model_name`, `speaker_labels`, `max_speakers` | `videodb>=0.5.4` | Speaker labels work on `pro`, and on `standard` for en, es, fr, de, pt, it or no language |
+| `keyterms` | `videodb>=0.5.5` | Up to 100 strings of at most 50 characters. Only with `model_name="pro"` |
+
+To change the model, speaker labels or key terms on a running transcription, call `rtstream.stop_transcript()` and start it again. Starting with different options while it runs returns an error.
+
 
 Transcript results arrive on the `transcript` WebSocket channel.
 
