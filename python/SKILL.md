@@ -381,7 +381,7 @@ Legacy v1 indexing and search. These APIs still work and are not deprecated, but
 
 ## Screen Recording (Desktop Capture)
 
-Use an event listener to capture WebSocket events during recording sessions. Desktop capture runs on **macOS** and **Windows**.
+Use an event listener to capture WebSocket events during recording sessions. Desktop capture runs on **macOS 13+**, **Windows x64** and **Linux x64** (preview).
 
 ### Quick Start
 

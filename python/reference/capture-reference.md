@@ -10,7 +10,7 @@ Code-level details for VideoDB capture sessions. For workflow guide, see [captur
 - Event Persistence (event listener code, JSONL format, reading events)
 - WebSocket Connection
 - CaptureSession
-- CaptureClient
+- CaptureClient (methods, client events, recording without a live session, controls)
 - Channels (mics, displays, system audio)
 - RTStreams and AI Pipelines
 - Session Lifecycle
@@ -320,6 +320,15 @@ print(f"Session ID: {session.id}")
 token = conn.generate_client_token()
 ```
 
+### Generate a Recorder Token
+
+For recording without a live session (`videodb>=0.5.5`). The token lets one user record into one collection.
+
+```python
+auth = conn.generate_recorder_token(collection_id="default", user_id="user_abc")
+# auth["token"], auth["collectionId"] (the resolved collection)
+```
+
 ---
 
 ## CaptureClient
@@ -338,9 +347,29 @@ client = CaptureClient(client_token=token)
 |--------|---------|-------------|
 | `await client.request_permission(type)` | `None` | Request device permission (`"microphone"`, `"screen_capture"`) |
 | `await client.list_channels()` | `Channels` | Discover available audio/video channels |
-| `await client.start_capture_session(capture_session_id, channels, primary_video_channel_id)` | `None` | Start streaming selected channels |
-| `await client.stop_capture()` | `None` | Gracefully stop the capture session |
-| `await client.shutdown()` | `None` | Clean up client resources |
+| `await client.start_session(capture_session_id, channels, resolution=None)` | `dict` | Start a live session. Returns once recording begins; wait for the `recording-live` event before using the live streams |
+| `await client.stop_session()` | `None` | Stop the live session |
+| `await client.shutdown(wait_for_processing=True, timeout=900)` | `None` | Stop capture and wait for the video to finish processing. Pass `wait_for_processing=False` to exit sooner |
+| `client.events()` | async iterator | Client events. Each is a dict with `"event"` and `"payload"` |
+
+Added in `videodb>=0.5.5`:
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `await client.start_recording(owner=, collection_id=, upload_token=, channels=, resolution=None)` | `dict` | Record without a live session. Returns `recordingId` |
+| `await client.stop_recording()` | `dict` | Stop that recording. The video is not ready yet |
+| `await client.wait_for_processing(recording_id=None, session_id=None, timeout=900)` | `dict` | Wait for the video. `result["videoId"]` is the VideoDB video |
+| `await client.list_recordings(owner)` | `list` | Recordings not yet delivered, for example after a restart. Resumes their delivery |
+| `await client.relay_recording(recording_id, upload_token, owner=None)` | `dict` | Send a fresh token for one recording |
+| `await client.pause_tracks(tracks)` / `resume_tracks(tracks)` | `None` | Pause or resume by track (`"screen"`, `"mic"`, `"system_audio"`) or channel ID |
+| `await client.get_windows()` | `dict` | Application windows available to record, under `"windows"` |
+| `await client.switch_window(channel_id)` | `dict` | Record a different window in the same recording |
+| `await client.set_window_enabled(enabled)` | `dict` | `False` shows gray in the video until turned back on |
+| `await client.get_notices()` | `dict` | Active recording notices, under `"notices"` |
+| `await client.get_capabilities()` | `dict` | What this recorder supports, such as `resolutions` and `instantStart` |
+| `await client.get_permission_status(kind)` | `str` | Permission state without showing the system dialog |
+
+`CaptureClient(get_recorder_token=fn)` takes an async function that returns a newly issued recorder token whenever the recorder asks for one.
 
 ### Request Permissions
 
@@ -353,18 +382,75 @@ await client.request_permission("screen_capture")
 
 ```python
 selected_channels = [c for c in [mic, display, system_audio] if c]
-await client.start_capture_session(
+if display:
+    display.is_primary = True
+await client.start_session(
     capture_session_id=session.id,
     channels=selected_channels,
-    primary_video_channel_id=display.id if display else None,
+    resolution="720p",  # or "1080p"; needs videodb>=0.5.5
 )
 ```
 
 ### Stop a Session
 
 ```python
-await client.stop_capture()
+await client.stop_session()
 await client.shutdown()
+```
+
+### Client Events
+
+```python
+async for ev in client.events():
+    name, payload = ev["event"], ev["payload"]
+```
+
+| Event | Meaning |
+|-------|---------|
+| `recording-live` | The live streams are ready (`videodb>=0.5.5`). Start does not mean live |
+| `recording-notice` | A condition to show the user. `payload["code"]` is `LOW_STORAGE`, `STORAGE_STOPPED`, `MIC_SILENT`, `AUDIO_IDLE` or `LIVE_UNAVAILABLE`; `payload["active"]` is `False` when it clears |
+| `meeting-detected` / `meeting-ended` | A camera is in use or another app has used a microphone for 10 seconds, or both stopped for 15 seconds. Microphone detection needs macOS 14+ or Windows |
+| `processing-progress` | `percent` and `etaSeconds` while the video is prepared |
+| `processing-complete` | The video is ready: `payload["result"]["videoId"]` |
+| `processing-failed` | `retrying: True` means delivery keeps trying |
+
+### Record Without a Live Session
+
+No RTStreams and no live AI. The result is a VideoDB video you index afterwards. Needs `videodb>=0.5.5`.
+
+```python
+from videodb.capture import CaptureClient, AudioChannel
+
+client = CaptureClient()
+channels = await client.list_channels()
+
+started = await client.start_recording(
+    owner="user_abc",
+    collection_id=auth["collectionId"],
+    upload_token=auth["token"],
+    channels=[channels.displays.default, AudioChannel("mic:default", "Microphone")],
+)
+
+# Later
+await client.stop_recording()
+done = await client.wait_for_processing(recording_id=started["recordingId"])
+video_id = done["result"]["videoId"]
+await client.shutdown()
+```
+
+- Choose one display or one window, with optional audio, or audio only.
+- Audio sources are `mic:default` and `system_audio:default`.
+- An audio-only recording still becomes a video, with a black picture.
+
+### Pause, Windows and Audio Only
+
+```python
+await client.pause_tracks(["mic"])            # or by channel ID: ["display:1", "mic:default"]
+await client.resume_tracks(["mic"])
+
+windows = (await client.get_windows())["windows"]   # each has channelId, title, appName
+await client.switch_window(windows[0]["channelId"])
+await client.set_window_enabled(False)        # gray until set back to True
 ```
 
 ---
@@ -428,12 +514,12 @@ For RTStream methods (indexing, transcription, alerts, batch config), see [rtstr
   ┌───────────────┐
   │    created     │
   └───────┬───────┘
-          │  client.start_capture_session()
+          │  client.start_session()
           v
   ┌───────────────┐     WebSocket: capture_session.active
   │    active      │ ──> Start AI pipelines
   └───────┬───────┘
-          │  client.stop_capture()
+          │  client.stop_session()
           v
   ┌───────────────┐     WebSocket: capture_session.stopping
   │   stopping     │ ──> Finalize streams
