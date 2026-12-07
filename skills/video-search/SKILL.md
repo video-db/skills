@@ -17,7 +17,7 @@ Long jobs return `status: processing`. The reply carries an `output_url` and nam
 
 ## With the connector tools
 
-**1. Get the video.** First `search_videos_by_title(query)` with the video's title or the link's words; reuse the `m-` id if it is already in the account. Otherwise, for a YouTube link or public URL, `upload_media(url)`, poll until `done`, and note the `m-` id and the `length` in seconds. The user has no URL and the file is on their computer: the connector cannot take local files; point them to the console at https://console.videodb.io to upload, then continue with the `m-` id.
+**1. Get the video.** First `search_videos_by_title(query)` with the video's title or the link's words; reuse the `m-` id if it is already in the account. Otherwise, for a YouTube link or public URL, `upload_media(url)`, poll until `done`, and note the `m-` id and the `length` in seconds. The user has no URL and the file is on their computer: the connector cannot take local files; point them to the console at https://console.videodb.io to upload, then continue with the `m-` id. If the upload fails with `live_video`, the link is a stream that is live now: offer to connect it with `connect_rtstream` (video-live) instead. `video_too_long` means it is over the account's upload limit, 5 hours by default; say so and suggest a shorter video.
 
 **2. Pick the fast path or the index path.**
 
