@@ -1,6 +1,6 @@
 ---
 name: videodb
-description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, video-edit and video-live do not cover. Screen recording belongs to video-live.
+description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
 argument-hint: "[task description]"
 ---
 
@@ -13,8 +13,8 @@ VideoDB runs video work on its servers: ingest, understand, index, search, clip,
 | Find a moment, ask a video, count what appears | `video-search` |
 | Clips, highlight reels, vertical cuts, MP4s | `video-clips` |
 | Transcripts, subtitles, translation | `video-subtitles` |
-| Music, overlays, captions, compositions | `video-edit` |
-| Server-side live streams, desktop-only screen/audio capture | `video-live` |
+| Music, overlays, captions, compositions | `video-editor` |
+| Server-side live streams, desktop-only screen/audio capture | `screen-recorder` |
 
 ## Which path
 
@@ -36,7 +36,7 @@ Start a sandbox (`create_sandbox`) or make a collection public (`is_public=true`
 
 Before deletion, establish the exact resource and scope the user authorized; deleting a collection removes its contents, and deleting stored media or analysis cannot be undone. Before sending callbacks or sharing output, establish the intended destination and content. Send product feedback only when the user authorizes sending it to the VideoDB team, and omit personal details, transcripts and file contents.
 
-For any live monitoring or desktop/audio capture, load `skills/video-live/SKILL.md` and follow its notice and consent requirements before calling tools or running code. Do not start capture until the user has established authorization, prior notice to affected people and their consent. These instructions do not automatically notify participants or verify consent.
+For any live monitoring or desktop/audio capture, load `skills/screen-recorder/SKILL.md` and follow its notice and consent requirements before calling tools or running code. Do not start capture until the user has established authorization, prior notice to affected people and their consent. These instructions do not automatically notify participants or verify consent.
 
 ## Outputs
 

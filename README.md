@@ -126,8 +126,8 @@ Every result comes back as a playable stream link (built-in CDN) or a download.
 | `video-search` | Find a moment, ask a video a question, count what appears, search a whole library |
 | `video-clips` | Clips of a time range, highlight reels from a prompt, supercuts, vertical cuts, thumbnails, MP4s |
 | `video-subtitles` | Transcripts, burned-in subtitles with styling, translation |
-| `video-edit` | Your own music and voiceover tracks, text and logo overlays, animated captions, compositions |
-| `video-live` | Server-side live streams with alerts; desktop-only screen/audio capture |
+| `video-editor` | Your own music and voiceover tracks, text and logo overlays, animated captions, compositions |
+| `screen-recorder` | Server-side live streams with alerts; desktop-only screen/audio capture |
 | `videodb` | Setup, the Python SDK reference, sandbox compute |
 
 Four slash commands for Claude Code: `/videodb:setup`, `/videodb:find`, `/videodb:clip`, `/videodb:subtitles`. The plugin also carries the hosted MCP server configuration (`.mcp.json`).
