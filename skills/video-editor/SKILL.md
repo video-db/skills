@@ -1,6 +1,6 @@
 ---
-name: video-edit
-description: Edit and compose video on a timeline. Use when the user wants to add background music, a voiceover or another audio track, put text, a logo or an image overlay on a video, join several videos or images into one with fades or other transitions, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio of a composition. Music, voiceover and images come from files the user supplies. Static subtitles with a chosen font and position belong to video-subtitles.
+name: video-editor
+description: Video editing on a timeline. Use when the user wants to add background music, a voiceover or another audio track, put text, a logo or an image overlay on a video, join several videos or images into one with fades or other transitions, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio of a composition. Music, voiceover and images come from files the user supplies. Static subtitles with a chosen font and position belong to video-subtitles.
 ---
 
 # Edit and compose

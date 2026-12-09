@@ -1,6 +1,6 @@
 ---
-name: video-live
-description: "Live video and screen recording with prior notice and consent from affected people. Connect cameras or live streams (RTSP, RTMP, HLS), monitor events and send webhook alerts, search or play back streams, or capture desktop screen and audio using a local desktop app/recorder on macOS or Windows only. Desktop capture is unavailable through web/mobile chat or the hosted connector. Capture sends content to VideoDB for storage and processing and can use account credits. A recording that already exists as a file is a normal video: use video-search to ask about it."
+name: screen-recorder
+description: "Screen recording and live video with prior notice and consent from affected people. Connect cameras or live streams (RTSP, RTMP, HLS), monitor events and send webhook alerts, search or play back streams, or capture desktop screen and audio using a local desktop app/recorder on macOS or Windows only. Desktop capture is unavailable through web/mobile chat or the hosted connector. Capture sends content to VideoDB for storage and processing and can use account credits. A recording that already exists as a file is a normal video: use video-search to ask about it."
 ---
 
 # Live streams and desktop-only screen capture
