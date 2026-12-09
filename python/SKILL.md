@@ -1,18 +1,21 @@
 ---
 name: videodb
-description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
+description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, transcribe-video, video-summarizer, long-to-shorts, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
 argument-hint: "[task description]"
 ---
 
 # VideoDB: setup and the Python SDK
 
-VideoDB runs video work on its servers: ingest, understand, index, search, clip, subtitle, compose, stream. This skill covers setup and the Python SDK. Five smaller skills cover the common jobs and should be used first when they match:
+VideoDB runs video work on its servers: ingest, understand, index, search, clip, subtitle, compose, stream. This skill covers setup and the Python SDK. Eight smaller skills cover the common jobs and should be used first when they match:
 
 | Job | Skill |
 |---|---|
 | Find a moment, ask a video, count what appears | `video-search` |
 | Clips, highlight reels, vertical cuts, MP4s | `video-clips` |
-| Transcripts, subtitles, translation | `video-subtitles` |
+| Burned-in subtitles | `video-subtitles` |
+| Transcripts, speaker labels, SRT, translation | `transcribe-video` |
+| Summaries, key points, chapters, meeting notes | `video-summarizer` |
+| Several vertical Shorts picked from a long video | `long-to-shorts` |
 | Music, overlays, captions, compositions | `video-editor` |
 | Server-side live streams, desktop-only screen/audio capture | `screen-recorder` |
 

@@ -1,6 +1,6 @@
 ---
 name: video-subtitles
-description: Subtitles, captions and transcripts for a video or audio file. Use when the user wants a transcript (plain or timestamped) of a video, podcast or call recording, static subtitles burned in with a chosen font, colour and position, or a transcript or subtitles translated into another language. Animated or karaoke captions belong to video-editor. Works on YouTube links, public video URLs, audio files and media already in the user's VideoDB account.
+description: Subtitles, captions and transcripts for a video or audio file. Use when the user wants a transcript (plain or timestamped) of a video, podcast or call recording, static subtitles burned in with a chosen font, colour and position, or a transcript or subtitles translated into another language. Animated or karaoke captions belong to video-editor; a transcript on its own, with speakers or as an SRT file, is transcribe-video. Works on YouTube links, public video URLs, audio files and media already in the user's VideoDB account.
 ---
 
 # Subtitles and transcripts
