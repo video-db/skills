@@ -23,6 +23,7 @@ VideoDB does the video work on its servers. The agent asks for it in plain langu
 The plugin connects to the hosted VideoDB MCP server at `https://mcp.videodb.io/mcp`. Its tools can change your VideoDB account and send data outside it:
 
 - **Upload and create:** send media URLs and processing requests to VideoDB, import video, audio and images, and create clips, transcripts, analysis and collections. The Python SDK can also upload local files.
+- **AI answers:** questions about your videos, summaries, scene descriptions and translations are answered by VideoDB's hosted AI models.
 - **Publish and share:** create hosted playback, player and download links for media and rendered results. Sharing these links gives recipients a way to view or download the output; only share content with its owner's permission.
 - **Change access:** switch collections between public and private (`create_collection` and `update_collection` with `is_public`). Making a collection public changes who can view it.
 - **Send:** send event alerts and job callbacks to webhook URLs you supply (`create_rtstream_alert` and tools with `callback_url`). These can disclose detected events and job results to the receiving service. Where available, `submit_feedback` sends a description of your issue to the VideoDB team; exclude personal details, transcripts and file contents.
