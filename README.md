@@ -23,7 +23,7 @@ VideoDB does the video work on its servers. The agent asks for it in plain langu
 The plugin connects to the hosted VideoDB MCP server at `https://mcp.videodb.io/mcp`. Its tools can change your VideoDB account and send data outside it:
 
 - **Upload and create:** send media URLs and processing requests to VideoDB, import video, audio and images, and create clips, transcripts, analysis and collections. The Python SDK can also upload local files.
-- **Answer with AI models run by VideoDB:** some tools pass your request and the media to AI models that VideoDB runs on its servers, and those models write the result rather than Claude. This covers answers to questions about a video or collection (`ask_video`, `ask_collection`), summaries and scene descriptions (`understand_video`, `create_index`), meaning-based search, and translations (`translate_transcript`). Claude passes these results back to you.
+- **AI answers:** questions about your videos, summaries, scene descriptions and translations are answered by VideoDB's hosted AI models.
 - **Publish and share:** create hosted playback, player and download links for media and rendered results. Sharing these links gives recipients a way to view or download the output; only share content with its owner's permission.
 - **Change access:** switch collections between public and private (`create_collection` and `update_collection` with `is_public`). Making a collection public changes who can view it.
 - **Send:** send event alerts and job callbacks to webhook URLs you supply (`create_rtstream_alert` and tools with `callback_url`). These can disclose detected events and job results to the receiving service. Where available, `submit_feedback` sends a description of your issue to the VideoDB team; exclude personal details, transcripts and file contents.
@@ -145,7 +145,7 @@ The plugin itself collects nothing. It has no hooks and sends no telemetry. The 
 - **Python SDK (coding agents):** the SDK sends your requests, the files and links you upload, and your API key to `https://api.videodb.io`. The key is saved only in your project's `.env` file.
 - **Live streams and desktop capture:** camera stream URLs are ingested by VideoDB servers after you start them. Screen, microphone and system-audio capture requires a local desktop recorder on macOS or Windows and sends captured content to VideoDB after you start it.
 
-Everything you upload or record is stored in your VideoDB account and processed to give you results. Answers, summaries, scene descriptions and translations come from AI models that VideoDB runs, not from Claude. It isn't sold. Data travels over TLS and is stored in the United States. Video file data is kept for 180 days. VideoDB is not for children under 13. The full details are in our [Privacy Policy](https://videodb.io/legal/privacy) and [Terms](https://videodb.io/legal/terms). Questions go to [support@videodb.io](mailto:support@videodb.io).
+Everything you upload or record is stored in your VideoDB account and processed to give you results. It isn't sold. Data travels over TLS and is stored in the United States. Video file data is kept for 180 days. VideoDB is not for children under 13. The full details are in our [Privacy Policy](https://videodb.io/legal/privacy) and [Terms](https://videodb.io/legal/terms). Questions go to [support@videodb.io](mailto:support@videodb.io).
 
 ## Community & Support
 
