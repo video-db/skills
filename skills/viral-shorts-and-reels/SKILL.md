@@ -1,9 +1,9 @@
 ---
-name: long-to-shorts
-description: Turn a long video into vertical Shorts, Reels or TikToks. Use when the user wants several short clips from a podcast, interview, talk, livestream recording or YouTube video, with the best moments picked for them, cropped to vertical 9:16 and optionally subtitled. One vertical cut of a time range the user already chose is video-clips. Works on YouTube links, public URLs and the user's VideoDB videos.
+name: viral-shorts-and-reels
+description: Turn a long video or YouTube link into viral-style vertical Shorts, Reels or TikToks. Use when the user wants several short clips or highlights from a podcast, interview, talk, livestream recording or YouTube video, with the hook-first best moments picked for them, cropped to vertical 9:16 and optionally subtitled. One vertical cut of a time range the user already chose is video-clips. Works on YouTube links, public URLs and the user's VideoDB videos.
 ---
 
-# Long video to Shorts
+# Viral Shorts and Reels from a long video
 
 ## Before you start
 

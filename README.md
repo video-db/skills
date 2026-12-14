@@ -128,7 +128,7 @@ Every result comes back as a playable stream link (built-in CDN) or a download.
 | `video-subtitles` | Burned-in subtitles with styling |
 | `transcribe-video` | Transcripts as text, with timestamps or speakers, SRT/VTT, translation |
 | `video-summarizer` | Summaries, key points, chapters, meeting notes and action items |
-| `long-to-shorts` | Several vertical Shorts, Reels or TikToks picked from a long video |
+| `viral-shorts-and-reels` | Several vertical Shorts, Reels or TikToks picked from a long video |
 | `video-editor` | Your own music and voiceover tracks, text and logo overlays, animated captions, compositions |
 | `screen-recorder` | Server-side live streams with alerts; desktop-only screen/audio capture |
 | `videodb` | Setup, the Python SDK reference, sandbox compute |

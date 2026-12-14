@@ -28,7 +28,7 @@ Long jobs return `status: processing` with an `output_url`. Poll it with the too
    - For anything over about 10 minutes, add chapters: a short title and start time for each topic change.
    - For a meeting or call: decisions, then action items with owners as named in the recording.
    - Match the length the user asked for. "TL;DR" means the opening sentences only.
-5. **Offer one next step** that fits: a clip of a key moment (video-clips), vertical shorts of the best moments (long-to-shorts), or the full transcript (transcribe-video).
+5. **Offer one next step** that fits: a clip of a key moment (video-clips), vertical shorts of the best moments (viral-shorts-and-reels), or the full transcript (transcribe-video).
 
 ## Do not
 

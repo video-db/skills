@@ -1,6 +1,6 @@
 ---
 name: transcribe-video
-description: Transcribe a video or audio file to text. Use when the user wants the transcript of a YouTube video, podcast, interview, lecture or call recording, as plain text, with timestamps, with each speaker labelled, as an SRT or VTT file, or translated into another language. Burning subtitles into the video is video-subtitles; a summary or key points is video-summarizer. Works on YouTube links, public URLs, audio files and media already in the user's VideoDB account.
+description: Transcribe a YouTube video, video or audio file to text. Use when the user wants the transcript of a YouTube video, podcast, interview, lecture or call recording, as plain text, with timestamps, with each speaker labelled, as an SRT or VTT file, or translated into another language. Burning subtitles into the video is video-subtitles; a summary or key points is video-summarizer. Works on YouTube links, public URLs, audio files and media already in the user's VideoDB account.
 ---
 
 # Transcribe a video or audio file

@@ -1,6 +1,6 @@
 ---
 name: videodb
-description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, transcribe-video, video-summarizer, long-to-shorts, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
+description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, transcribe-video, video-summarizer, viral-shorts-and-reels, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
 argument-hint: "[task description]"
 ---
 
@@ -15,7 +15,7 @@ VideoDB runs video work on its servers: ingest, understand, index, search, clip,
 | Burned-in subtitles | `video-subtitles` |
 | Transcripts, speaker labels, SRT, translation | `transcribe-video` |
 | Summaries, key points, chapters, meeting notes | `video-summarizer` |
-| Several vertical Shorts picked from a long video | `long-to-shorts` |
+| Several vertical Shorts picked from a long video | `viral-shorts-and-reels` |
 | Music, overlays, captions, compositions | `video-editor` |
 | Server-side live streams, desktop-only screen/audio capture | `screen-recorder` |
 
