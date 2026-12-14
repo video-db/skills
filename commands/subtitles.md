@@ -1,5 +1,5 @@
 ---
-description: "Burn captions or subtitles into a video, or get its transcript. Usage - /videodb:subtitles <YouTube link, URL or m- id> [style, e.g. \"white on black box\" or \"translate to Spanish\"]"
+description: "Get a video's transcript, burn captions or subtitles into it in a chosen look, or translate the transcript, from a YouTube link, other video link or VideoDB video."
 argument-hint: "<video> [style or language]"
 ---
 

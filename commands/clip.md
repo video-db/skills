@@ -1,5 +1,5 @@
 ---
-description: "Cut a clip, highlight reel, Short or Reel from a video. Usage - /videodb:clip <YouTube link, URL or m- id> <mm:ss-mm:ss | \"highlights of ...\">"
+description: "Cut a clip, highlight reel or vertical Short, Reel or TikTok from a YouTube link, other video link or VideoDB video, by time range or by a prompt such as \"the funniest moments\"."
 argument-hint: "<video> <range or prompt>"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: "Edits a new video together on a timeline. Use when the user wants to add background music, their own voiceover or another audio track, put text, a title, a logo or an image overlay on a video, join several videos or images into one with fades or other transitions, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio of a composition, even if VideoDB is not named. Music, voiceover and images come from files the user supplies. Static subtitles with a chosen font and position belong to video-subtitles."
+description: "Edits videos together on a timeline: music, the user's own voiceover, text, titles, logos, transitions and captions. Use when the user wants to add background music, their own voiceover or another audio track, put text, a title, a logo or an image overlay on a video, join several videos or images into one with fades or other transitions, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio of a composition, even if VideoDB is not named. Music, voiceover and images come from files the user supplies. Static subtitles with a chosen font and position belong to video-subtitles."
 ---
 
 # Edit and compose

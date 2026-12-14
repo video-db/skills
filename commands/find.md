@@ -1,5 +1,5 @@
 ---
-description: "Find a moment in a video, summarize it or ask it a question. Usage - /videodb:find <YouTube link, URL or m- id> <what to look for, or a question>"
+description: "Summarize a video, find a moment in it or ask it a question, from a YouTube link, other video link or VideoDB video."
 argument-hint: "<video> <query or question>"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: video-clips
-description: "Cuts clips, highlights, Shorts and Reels from a video. Use when the user wants a clip of a time range, the best, funniest or most viral moments, a highlight reel of the moments that match a prompt (\"every product demo\", \"the goals in this match\"), a supercut across several videos, a vertical 9:16 or square cut for Shorts, Reels or TikTok, a still frame or thumbnail, or an MP4 to download, even if VideoDB is not named. One moment found by what was said is video-search, which also cuts that clip; joining whole videos with transitions is video-editor. Works on YouTube links, public URLs and the user's VideoDB videos."
+description: "Cuts clips, highlights and vertical Shorts, Reels or TikToks from a video link or file. Use when the user wants a clip of a time range, the best, funniest or most viral moments, a highlight reel of the moments that match a prompt (\"every product demo\", \"the goals in this match\"), a supercut across several videos, a vertical 9:16 or square cut for Shorts, Reels or TikTok, a still frame or thumbnail, or an MP4 to download, even if VideoDB is not named. One moment found by what was said is video-search, which also cuts that clip; joining whole videos with transitions is video-editor. Works on YouTube links, public URLs and the user's VideoDB videos."
 ---
 
 # Clips, highlights and social cuts
