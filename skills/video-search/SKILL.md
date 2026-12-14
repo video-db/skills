@@ -19,7 +19,9 @@ Long jobs return `status: processing`. The reply carries an `output_url` and nam
 
 **1. Get the video.** First `search_videos_by_title(query)` with the video's title or the link's words; reuse the `m-` id if it is already in the account. Otherwise, for a YouTube link or public URL, `upload_media(url)`, poll until `done`, and note the `m-` id and the `length` in seconds. The user has no URL and the file is on their computer: the connector cannot take local files; point them to the console at https://console.videodb.io to upload, then continue with the `m-` id.
 
-**2. Pick the fast path or the index path.**
+**2. Pick the describe path, the fast path or the index path.**
+
+*Describe path, for a summary or what happens scene by scene.* Talk-led video (a talk, podcast, call or lecture): `generate_transcript`, then `get_transcript(media_id)` as plain text, and summarize. Visual video (a tutorial, gameplay, an ad, a vlog): `understand_video` with a `spoken_words` analyzer and a `vlm` analyzer whose prompt is the user's question, then read `get_understanding` and `get_analyzer_output`. No index needed; stop here unless the user then wants to search the video.
 
 *Fast path, the default for a one-off question about what was said.* Read the transcript yourself and find the moments:
 
@@ -32,7 +34,7 @@ Scan the segments for the moments the user described, note their start and end, 
 
 Nothing matches: say so plainly and do not stretch a loose match into the thing the user asked for. A YouTube upload can be an excerpt of a longer talk. Offer the nearest moment, clearly labelled as such, or ask for another video.
 
-*Index path.* Use it when the question is about what is shown rather than said, when the user wants counts or exact filters, when they will ask many questions about the same video or library, or when the transcript is too long to read. Check `list_indexes(video_id)` first; if nothing is ready:
+*Index path.* Use it to search what is shown rather than said, when the user wants counts or exact filters, when they will ask many questions about the same video or library, or when the transcript is too long to read. Check `list_indexes(video_id)` first; if nothing is ready:
 
 ```
 understand_video(video_id, analyzers=[
