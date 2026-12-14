@@ -1,5 +1,5 @@
 ---
-description: "Summarize a video, find a moment in it or ask it a question, from a YouTube link, other video link or VideoDB video."
+description: "Find a moment in a video, ask it a question or summarize it, from a YouTube link, other video link or VideoDB video."
 argument-hint: "<video> <query or question>"
 ---
 
