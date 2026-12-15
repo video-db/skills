@@ -30,7 +30,7 @@ Call.md records on the desktop without a meeting bot. Its Capture SDK sends micr
 
 **Missing session tool or row.** Prefer verified stream IDs from Ask. Only if account-wide stream discovery is within scope, page through `list_rtstreams(limit=20, offset=0, ordering="-created_at")`, advancing by the number returned. Omit the name filter, which can fail on unnamed streams. Results span the account. Match the collection and supplied IDs, then stop. A short session prefix or similar time alone is insufficient. Stop on empty or repeated pages. Without a verified match, suggest reopening Ask on the specific call.
 
-**Completed calls.** If session discovery is unavailable or the streams have no transcript, look for a matching dated video with `search_videos_by_title(query, collection_id)` or `list_assets(collection_id, asset_type=["video"], page=1)`. If unresolved, explain the gap and suggest checking the account or reopening Ask on that call.
+**Completed calls.** If session discovery is unavailable or the streams have no transcript, look for a matching dated video with `search_videos_by_title(query, collection_id)` or `list_assets(collection_id, asset_type=["video"], page=1)`. If a saved video cannot be tied to the requested session, ask the user to select it before reading any transcript. If no candidate appears, suggest checking the account or reopening Ask on that call.
 
 **List requests stop here.** Show one row per call, newest first, with title, local date and time, and duration when known. Skip transcript reads.
 
