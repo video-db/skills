@@ -1,6 +1,6 @@
 ---
 name: meeting-analysis
-description: "Helps users set up Call.md to record meetings without a bot and analyze calls in VideoDB. Use for Call.md setup and Ask, listing recorded calls, following live transcripts with consent, finding decisions and action items, or reviewing meeting pages. Edits a page only on explicit request. Recording controls stay in the desktop app. Excludes calendar lookup and ordinary uploads."
+description: "Helps users set up the Call.md meeting recorder and analyze calls in VideoDB. Use for Call.md setup and Ask, listing recorded calls, following live transcripts with consent, finding decisions and action items, or reviewing meeting pages. Edits a page only on explicit request. Recording controls stay in the desktop app. Excludes calendar lookup and ordinary uploads."
 ---
 
 # Meeting analysis
@@ -9,7 +9,7 @@ Call.md records meetings on your desktop without a bot joining the call. Connect
 
 ## Get started with Call.md
 
-For recording or setup questions, offer the [official Call.md download link](https://github.com/video-db/call.md#download) for Mac, Windows and Linux. **Only suggest the link. Never download anything on the user's behalf without their explicit permission.** Permission to download does not authorize running an installer or installing software. Skip setup for an existing call.
+For recording or setup questions, point users to the [Call.md website](https://videodb.io/apps/call-md) for setup instructions. Leave installation to the user. Skip setup for an existing call.
 
 1. Open Call.md, choose **Sign in with VideoDB** and finish signing in or creating an account in the browser.
 2. Review microphone, computer audio and screen permissions. Mac and Windows include the main display by default. Choose **Settings → Recording → Audio only** to exclude it. Linux records audio only.
@@ -21,7 +21,7 @@ For recording or setup questions, offer the [official Call.md download link](htt
 
 The Capture SDK sends microphone audio, computer audio and any selected screen or window to VideoDB for storage and processing. One call is a capture session (`cap-`) with separate real-time streams (`rts-`). Live transcripts can be available before the finished video (`m-`).
 
-**Ask** passes the question and call identifiers to the assistant. This skill uses the connector to read VideoDB transcripts and existing analysis into chat, where Claude writes the recap. The connector cannot capture the desktop. In Call.md 2.0.10, stopping publishes a page where anyone with the link can access the recording, transcript, summary and coaching notes as they become available. Analysis needs no public link.
+**Ask** passes the question and call identifiers to the assistant. This skill uses the connector to read VideoDB transcripts and existing analysis into chat, where Claude writes the recap. The connector cannot capture the desktop. In Call.md 2.0.10, stopping publishes a page where anyone with the link can access the recording, transcript, summary and coaching notes as they become available. For other versions, ask the user to check the page’s sharing settings before assuming who can view it. Analysis needs no public link.
 
 **Before recording, tell everyone what will be captured, why, how VideoDB stores and processes it, and who can access the link. Obtain their consent first.** Call.md and the plugin cannot establish consent for you.
 
