@@ -1,6 +1,6 @@
 ---
 name: transcribe-video
-description: "Transcribes authorized VideoDB video or audio, public media and YouTube links into plain text, timestamps, SRT or WebVTT. Supports video speaker labels and translated transcripts. Use for the words spoken in a recording. Excludes burned-in captions, summaries and live capture sessions."
+description: "Transcribes authorized VideoDB video or audio, public media and YouTube links into plain text, timestamps, SRT or WebVTT. Supports video speaker labels and translated transcripts. Use for standalone transcript and subtitle text requests. Excludes burned-in captions, summaries and Call.md sessions."
 ---
 
 # Transcribe a recording
@@ -19,7 +19,7 @@ For jobs returning `status: processing` and an `output_url`, call `get_job_resul
 
 **Plain text, timestamps or subtitle text.** Read `get_transcript(media_id, collection_id, timestamped=true, segmenter="sentence")`. Only if the transcript is missing and processing is authorized, run `generate_transcript(media_id, collection_id)` once, then read again. At the 2,000-segment cap, read narrower `start` and `end` windows in playback seconds. Deduplicate overlapping segments by time and text.
 
-**Speaker labels.** Check for existing labeled speech in `list_understandings(video_id, collection_id)` first. For an `m-` video without labels, use one `understand_video(video_id, collection_id, analyzers=[{"type":"spoken_words","config":{"speaker_labels":true}}])` run instead of a separate transcription job. For an `a-` audio ID, offer an unlabeled transcript if labels are unavailable. The video analyzer cannot take audio IDs.
+**Speaker labels.** For an `m-` video, find completed `spoken_words` analyzers with `list_understandings(video_id, collection_id)`. The list contains metadata only. Inspect the relevant output with `get_analyzer_output` as described below and reuse existing speaker labels. A failed read does not establish that labels are missing. Only if labels are missing and processing is authorized, use one `understand_video(video_id, collection_id, analyzers=[{"type":"spoken_words","config":{"speaker_labels":true}}])` run instead of a separate transcription job. For an `a-` audio ID, offer an unlabeled transcript if labels are unavailable. The video analyzer cannot take audio IDs.
 
 For an analysis run, check `get_understanding(video_id, collection_id, understanding_id)` every 15–30 seconds while pending. Stop on done, failed, cancelled or skipped. After ten pending checks report progress. For a completed analyzer, read `get_analyzer_output(video_id, collection_id, understanding_id, analyzer_id, offset=0, limit=100)`. Follow `pagination.next_offset` until absent or null. If a page repeats or a run is incomplete, state the gap.
 
