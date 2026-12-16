@@ -1,6 +1,6 @@
 ---
 name: transcribe-video
-description: Transcribe a video or audio file to text. Use when the user wants the transcript of a YouTube video, Instagram Reel, TikTok, podcast, interview, lecture, meeting or call recording, voice note or their own file ("transcribe this", "what do they say in this video", "get me the transcript with timestamps"), as plain text, with timestamps, with each speaker labelled, as SRT or VTT subtitle text, or translated into another language. Subtitles burned into the video are video-subtitles; a summary or key points is video-summarizer. Call.md sessions are not handled here. Works on YouTube, Instagram and TikTok links, shared Google Drive links and other public URLs, files from the user's device, and media already in their VideoDB account.
+description: Transcribe a video or audio file to text. Use when the user wants the transcript of a YouTube video, podcast, interview, lecture, meeting or call recording, voice note or their own file ("transcribe this", "what do they say in this video", "get me the transcript with timestamps"), as plain text, with timestamps, with each speaker labelled, as SRT or VTT subtitle text, or translated into another language. Subtitles burned into the video are video-subtitles; a summary or key points is video-summarizer. Call.md sessions are not handled here. Works on YouTube links, shared Google Drive links and other public URLs, files from the user's device, and media already in their VideoDB account.
 ---
 
 # Transcribe a recording

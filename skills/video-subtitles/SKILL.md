@@ -1,6 +1,6 @@
 ---
 name: video-subtitles
-description: Burn subtitles or captions into a video. Use when the user wants subtitles added to a video, Reel, Short or TikTok ("add captions to this", "subtitle this video", "white text on a black box"), with a chosen font, size, colour and position, or with the subtitles translated into another language. The transcript as text, SRT or VTT is transcribe-video; animated or word-by-word karaoke captions are video-editor. Works on YouTube, Instagram and TikTok links, shared Google Drive links and other public URLs, files from the user's device, and videos already in their VideoDB account.
+description: Burn subtitles or captions into a video. Use when the user wants subtitles added to a video, Reel, Short or TikTok ("add captions to this", "subtitle this video", "white text on a black box"), with a chosen font, size, colour and position, or with the subtitles translated into another language. The transcript as text, SRT or VTT is transcribe-video; animated or word-by-word karaoke captions are video-editor. Works on YouTube links, shared Google Drive links and other public URLs, files from the user's device, and videos already in their VideoDB account.
 ---
 
 # Subtitles and transcripts
