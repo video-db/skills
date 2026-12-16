@@ -124,14 +124,17 @@ Every result comes back as a playable stream link (built-in CDN) or a download.
 
 | Skill | Use it for |
 | --- | --- |
+| `transcribe-video` | Transcripts as plain text, with timestamps or speaker labels, SRT or VTT text, translated transcripts |
+| `video-summarizer` | Summaries, key points, chapters and action items; scene-by-scene description and analysis of a whole video |
 | `video-search` | Find a moment, ask a video a question, count what appears, search a whole library |
 | `video-clips` | Clips of a time range, highlight reels from a prompt, supercuts, vertical cuts, thumbnails, MP4s |
-| `video-subtitles` | Transcripts, burned-in subtitles with styling, translation |
-| `video-editor` | Your own music and voiceover tracks, text and logo overlays, animated captions, compositions |
+| `vertical-shorts-and-reels` | The best moments of a long video picked and cut as vertical Shorts, Reels or TikToks |
+| `video-subtitles` | Burned-in subtitles with styling, translated subtitles |
+| `video-editor` | Trim and join clips and photos, your own music and voiceover tracks, titles, text and logo overlays, filters, animated captions |
 | `screen-recorder` | Server-side live streams with alerts; desktop-only screen/audio capture |
 | `videodb` | Setup, the Python SDK reference, sandbox compute |
 
-Four slash commands for Claude Code: `/videodb:setup`, `/videodb:find`, `/videodb:clip`, `/videodb:subtitles`. The plugin also carries the hosted MCP server configuration (`.mcp.json`).
+Seven slash commands for Claude Code: `/videodb:setup`, `/videodb:transcript`, `/videodb:summarize`, `/videodb:shorts`, `/videodb:clip`, `/videodb:find`, `/videodb:subtitles`. The plugin also carries the hosted MCP server configuration (`.mcp.json`).
 
 ### If you are an agent reading this
 

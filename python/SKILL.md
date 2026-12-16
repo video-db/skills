@@ -1,18 +1,21 @@
 ---
 name: videodb
-description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that video-search, video-clips, video-subtitles, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
+description: Set up VideoDB and write code against the VideoDB Python SDK. Use for "setup videodb" or "/videodb setup", when the user wants Python code, a script or a notebook rather than a chat answer, for bulk uploading or indexing a folder or library of media, for sandbox compute with open-weight models, and for any video task that transcribe-video, video-summarizer, video-search, video-clips, vertical-shorts-and-reels, video-subtitles, video-editor and screen-recorder do not cover. Screen recording belongs to screen-recorder.
 argument-hint: "[task description]"
 ---
 
 # VideoDB: setup and the Python SDK
 
-VideoDB runs video work on its servers: ingest, understand, index, search, clip, subtitle, compose, stream. This skill covers setup and the Python SDK. Five smaller skills cover the common jobs and should be used first when they match:
+VideoDB runs video work on its servers: ingest, understand, index, search, clip, subtitle, compose, stream. This skill covers setup and the Python SDK. Eight smaller skills cover the common jobs and should be used first when they match:
 
 | Job | Skill |
 |---|---|
+| Transcripts, SRT or VTT text, translated transcripts | `transcribe-video` |
+| Summaries, key points, chapters, whole-video analysis | `video-summarizer` |
 | Find a moment, ask a video, count what appears | `video-search` |
-| Clips, highlight reels, vertical cuts, MP4s | `video-clips` |
-| Transcripts, subtitles, translation | `video-subtitles` |
+| Clips, highlight reels, vertical cuts, thumbnails, MP4s | `video-clips` |
+| Best moments picked and cut as vertical Shorts, Reels or TikToks | `vertical-shorts-and-reels` |
+| Burned-in subtitles with styling | `video-subtitles` |
 | Music, overlays, captions, compositions | `video-editor` |
 | Server-side live streams, desktop-only screen/audio capture | `screen-recorder` |
 

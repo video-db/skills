@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: Video editing on a timeline. Use when the user wants to add background music, a voiceover or another audio track, put text, a logo or an image overlay on a video, join several videos or images into one with fades or other transitions, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio of a composition. Music, voiceover and images come from files the user supplies. Static subtitles with a chosen font and position belong to video-subtitles.
+description: Video editing on a timeline. Use when the user wants to edit a video or put one together from their clips, photos and audio ("edit this into a Reel", "merge these clips", "add music and a title", "make a slideshow from these photos"), trim and reorder parts, join several videos or images with fades or other transitions, add background music, a voiceover or another audio track, put a title, text, logo or image overlay on a video, apply a filter such as black and white, blur or contrast, add animated or word-by-word karaoke captions, or change the resolution or aspect ratio. Works from footage, images, music and voiceover the user supplies; it does not generate new footage, voices or music from a prompt. Static subtitles with a chosen font and position belong to video-subtitles; cutting one clip out of a video is video-clips.
 ---
 
 # Edit and compose
@@ -32,6 +32,8 @@ Everything below runs on VideoDB's servers, so no local encoding setup is needed
 | Captions from speech | `{"type": "caption", "src": "auto", "animation": "box_highlight"}`; the video must already be transcribed (`generate_transcript`, or a `spoken_words` analyzer run) or the render shows no captions and no error |
 | A fade between clips | clip `transition: {"in": "fade", "out": "fade", "duration": 0.5}` |
 | Vertical for social | `resolution="1080x1920"`, clip `fit: "crop"` |
+| Trim or reorder parts | one clip per part, each with the source offset in the asset's `start` and its own `duration`, placed on the track in the order wanted |
+| A filter such as black and white | clip `filter: "greyscale"` (also `blur`, `boost`, `contrast`, `darken`, `lighten`, `muted`, `negative`) |
 
 Text assets: `width` and `height` are honoured only with `fit: "contain"`; the default `crop` scales the text box up to fill the frame.
 

@@ -1,6 +1,6 @@
 ---
 name: vertical-shorts-and-reels
-description: "Selects self-contained moments from an authorized longer video for vertical Shorts or Reels. Suggests timestamped ranges or crops requested clips from existing footage in VideoDB. Use when the user wants the moments chosen for them. Excludes fixed time ranges, posting and generating new footage."
+description: Turn a long video into vertical Shorts, Reels or TikToks, with the moments picked for the user. Use when the user wants the best parts, highlights, funniest moments or strongest hooks found in a podcast, interview, talk, YouTube video, gameplay or stream recording and cut as short 9:16 clips, optionally with captions ("make shorts from this", "find three clips for Reels", "turn this podcast into TikToks"). Suggests timestamped moments first, then crops the ones the user approves from the existing footage. A cut of a time range the user already chose is video-clips. Does not post to social platforms or generate new footage. Works on YouTube links, shared Google Drive links and other public URLs, files from the user's device, and videos already in their VideoDB account.
 ---
 
 # Choose vertical clips from an existing video

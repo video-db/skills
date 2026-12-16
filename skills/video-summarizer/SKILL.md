@@ -1,6 +1,6 @@
 ---
 name: video-summarizer
-description: "Summarizes authorized videos, YouTube links and audio recordings into key points, chapters or action items with timestamps. Describes visible events in silent footage. Use for a recording as a whole. Excludes Call.md sessions, single-moment searches and verbatim transcripts."
+description: Summarize or analyze a video. Use when the user wants a summary, TL;DR, key points, takeaways, notes, chapters with timestamps, meeting notes or action items from a YouTube video, podcast, lecture, webinar, tutorial, interview or call recording ("summarize this", "what is this video about", "give me the key points"), or wants the video watched and described for them, such as what happens scene by scene, what is on screen in footage with no speech, the on-screen text, or a breakdown of a reference video's hook, structure, pacing and editing style ("watch this and tell me what happens", "analyze this Reel", "break down how this is edited"). A question about one moment is video-search; the word-for-word transcript is transcribe-video. Call.md sessions are not handled here. Works on YouTube, Instagram and TikTok links, shared Google Drive links and other public URLs, files from the user's device, and media already in their VideoDB account.
 ---
 
 # Summarize a recording
@@ -26,6 +26,8 @@ For an analysis run, check `get_understanding(video_id, collection_id, understan
 ## Write the summary in chat
 
 Claude can summarize the returned evidence directly. Lead with the outcome, then cite the start time of each important point. Match the requested length. For chapters, start each at a real topic change.
+
+For an analysis or breakdown (scene by scene, on-screen text, or a reference video's hook, structure, pacing and editing style), gather the visual analysis as well as the speech and organize the answer under the aspects the user asked for, each with timestamps. Describe only what the evidence shows.
 
 For example, if the speakers propose Friday and later agree on Monday, cite Monday as the decision. Include an owner and deadline only when stated. Keep unresolved proposals separate.
 
