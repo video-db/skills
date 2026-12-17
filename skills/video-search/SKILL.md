@@ -1,6 +1,6 @@
 ---
 name: video-search
-description: Find a moment in a video or ask a question about it. Use when the user wants to search inside a video, a library, or a meeting recording ("find where they talk about pricing", "which scenes show a phone", "what did she say about hiring"), get an answer with timestamps, count what appears, or get a clip of that moment. A highlight reel from a prompt, a cut by time range, or a vertical cut is video-clips. Works on YouTube links, public URLs and the user's VideoDB videos.
+description: Find a moment in a video or ask a question about it. Use when the user wants to search inside a video, a library, or a meeting recording ("find where they talk about pricing", "which scenes show a phone", "what did she say about hiring"), get an answer with timestamps, count what appears, or get a clip of that moment. A summary or a description of the whole video is video-summarizer; a highlight reel from a prompt, a cut by time range, or a vertical cut is video-clips. Works on YouTube links, shared Google Drive links and other public URLs, files from the user's device, and videos already in their VideoDB account.
 ---
 
 # Find a moment, or ask a video
