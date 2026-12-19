@@ -1,11 +1,11 @@
 ---
 name: screen-recorder
-description: "Screen recording and live video with prior notice and consent from affected people. Connect cameras or live streams (RTSP, RTMP, HLS), monitor events and send webhook alerts, search or play back streams, or capture desktop screen and audio using a local desktop app/recorder on macOS or Windows only. Desktop capture is unavailable through web/mobile chat or the hosted connector. Capture sends content to VideoDB for storage and processing and can use account credits. A recording that already exists as a file is a normal video: use video-search to ask about it."
+description: "Screen recording and live video with prior notice and consent from affected people. Connect cameras or live streams (RTSP, RTMP, HLS), monitor events and send webhook alerts, search or play back streams, or capture desktop screen and audio using a local desktop app/recorder on macOS or Windows only. Desktop capture is unavailable through web/mobile chat or the hosted connector. Capture sends content to VideoDB for storage and processing and can use account credits. A recording that already exists as a file is a normal video: use video-search to ask about it. To record a meeting or call, or to work with Call.md calls, use meeting-recorder."
 ---
 
 # Live streams and desktop-only screen capture
 
-Meeting-recorder bots are outside this plugin's supported workflows. Do not invoke meeting-bot tools or use SDK code to join and record meetings.
+Meeting-recorder bots are outside this plugin's supported workflows. Do not invoke meeting-bot tools or use SDK code to join and record meetings. When the user wants a meeting or call recorded, follow the `meeting-recorder` skill: recording happens in Call.md, VideoDB's desktop recorder, on the user's own computer.
 
 ## Before monitoring or recording
 
