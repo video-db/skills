@@ -31,6 +31,7 @@ The plugin connects to the hosted VideoDB MCP server at `https://mcp.videodb.io/
 - **Use paid resources:** processing, live streams and GPU sandbox compute can consume your VideoDB account credits. A sandbox started with `create_sandbox` bills for its runtime until `stop_sandbox` runs, and a running stream bills until it is stopped. Credit purchases and subscription changes are handled in the VideoDB console.
 - **Monitor live streams:** VideoDB servers ingest and analyze a camera or stream URL you provide (RTSP, RTMP or HLS). The hosted connector can start this from web, desktop or mobile chat; it does not access your local webcam. The stream must be reachable by VideoDB.
 - **Capture on desktop only:** capture desktop screens, microphones and system audio using a local desktop app/recorder and the Python SDK on macOS or Windows. A coding agent must run locally with access to that recorder. Web/mobile chat and the hosted MCP connector cannot capture your desktop, and installing a chat desktop app alone does not enable capture. Captured content is sent to VideoDB for storage and processing.
+- **Meetings recorded with Call.md:** [Call.md](https://videodb.io/apps/call-md) is VideoDB's desktop meeting recorder, a separate app you install and control yourself. It sends the call's microphone audio, computer audio and the screen it records (the main display by default on Mac and Windows, which you can turn off) to your VideoDB account. The plugin points you to it when you ask to record a meeting. Through the connector it lists those calls, reads their transcripts and existing analysis, and reads a call's page. It edits a call's page only when you ask (`update_artifact`). It cannot start, stop or join a recording.
 
 **People must be told before monitoring or recording starts.** Use only streams and devices you are authorized to capture. Inform everyone affected about what will be captured, why, and that VideoDB will process and store it, and obtain their consent before capture. For cameras and desktop capture, notify people whose image, voice or on-screen content may be captured. Do not use this plugin for covert monitoring or recording.
 
@@ -58,6 +59,7 @@ One click from the [Claude plugin directory](https://claude.ai/customize/plugins
 - "Ask this video what the presenter said about pricing, and show me the clips"
 - "Give me the timestamped transcript, then translate it to Spanish"
 - "Here is the RTSP link for my camera. Alert this webhook whenever a person enters the room"
+- "How do I record my meetings? Then list the action items from my last call"
 
 In Claude chat and Cowork the skills use the VideoDB connector, which the plugin sets up. In Claude Code they can also use the Python SDK.
 
@@ -115,6 +117,7 @@ export VIDEO_DB_API_KEY=<your-key>     # or VIDEO_DB_API_KEY=<your-key> in .env
 | Timeline edits: music, overlays, captions, transitions | ✓ | ✓ |
 | Transcode, and smart reframe that keeps the subject in frame | ✓ | ✓ |
 | Live streams (RTSP, RTMP, HLS) with alerts | ✓ | ✓ |
+| Meetings recorded with [Call.md](https://videodb.io/apps/call-md): list calls, follow the live transcript, notes and action items | ✓ | ✓ |
 | Open-weight models on sandbox compute | ✓ | ✓ |
 | Desktop screen, mic and system audio capture | | ✓ Desktop apps only: local recorder on macOS or Windows |
 
@@ -132,6 +135,7 @@ Every result comes back as a playable stream link (built-in CDN) or a download.
 | `video-subtitles` | Burned-in subtitles with styling, translated subtitles |
 | `video-editor` | Trim and join clips and photos, your own music and voiceover tracks, titles, text and logo overlays, filters, animated captions |
 | `screen-recorder` | Server-side live streams with alerts; desktop-only screen/audio capture |
+| `meeting-recorder` | Record meetings with Call.md, VideoDB's desktop recorder; list recorded calls, follow the live transcript, get decisions and action items |
 | `videodb` | Setup, the Python SDK reference, sandbox compute |
 
 Seven slash commands for Claude Code: `/videodb:setup`, `/videodb:transcript`, `/videodb:summarize`, `/videodb:shorts`, `/videodb:clip`, `/videodb:find`, `/videodb:subtitles`. The plugin also carries the hosted MCP server configuration (`.mcp.json`).
@@ -146,7 +150,7 @@ The plugin itself collects nothing. It has no hooks and sends no telemetry. The 
 
 - **Connector (claude.ai, Cowork, Claude Code):** your requests, and the video links you share, go to `https://mcp.videodb.io/mcp` after you sign in to VideoDB.
 - **Python SDK (coding agents):** the SDK sends your requests, the files and links you upload, and your API key to `https://api.videodb.io`. The key is saved only in your project's `.env` file.
-- **Live streams and desktop capture:** camera stream URLs are ingested by VideoDB servers after you start them. Screen, microphone and system-audio capture requires a local desktop recorder on macOS or Windows and sends captured content to VideoDB after you start it.
+- **Live streams and desktop capture:** camera stream URLs are ingested by VideoDB servers after you start them. Screen, microphone and system-audio capture requires a local desktop recorder on macOS or Windows and sends captured content to VideoDB after you start it. Call.md, VideoDB's meeting recorder, is one such app: you install it yourself and start and stop each recording in the app.
 
 Everything you upload or record is stored in your VideoDB account and processed to give you results. It isn't sold. Data travels over TLS and is stored in the United States. Video file data is kept for 180 days. VideoDB is not for children under 13. The full details are in our [Privacy Policy](https://videodb.io/legal/privacy) and [Terms](https://videodb.io/legal/terms). Questions go to [support@videodb.io](mailto:support@videodb.io).
 
