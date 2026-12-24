@@ -18,6 +18,7 @@ Based on [docs.videodb.io](https://docs.videodb.io/pages/ingest/live-streams/rea
 - RTStreamSceneIndex (v1)
 - Events
 - Alerts (create, list, enable, disable, delivery)
+- Direct Alerts (no understanding or index)
 - WebSocket Integration
 - Complete Workflow
 
@@ -585,7 +586,7 @@ alert_id = scene_index.create_alert(
 )
 ```
 
-**Note:** `callback_url` is required. Pass an empty string `""` if only using WebSocket delivery.
+**Note:** `callback_url` is required. On a v1 scene index you can pass an empty string `""` for WebSocket delivery only. A v2 `RTStreamIndex` needs a real public URL.
 
 ### Managing Alerts
 
@@ -634,6 +635,40 @@ scene_index.enable_alert(alert_id)
   "player_url": "https://console.videodb.io/player?url=..."
 }
 ```
+
+---
+
+## Direct Alerts
+
+Watch a stream for one event with no understanding or index. Needs `videodb>=0.5.5`.
+
+```python
+event_id = conn.create_event(
+    event_prompt="A person is visible inside the doorway on the right.",  # true or false
+    label="doorway_occupied",
+)
+
+alert_id = rtstream.create_alert(
+    event_id=event_id,
+    callback_url="https://your-backend.com/alerts",  # required, public https
+    ws_connection_id=ws_id,                    # optional
+    segmentation={"type": "time", "window": "5s"},  # 2 to 60 seconds
+    sampling={"frame_count": 5},               # 1 to 5 frames per window
+    threshold=50,                              # score 0-100 that counts as a match
+    cooldown_seconds=30,                       # minimum gap between notifications
+)
+
+alert = rtstream.get_alert(alert_id)           # status, runtime_status, health
+rtstream.list_alerts()
+rtstream.disable_alert(alert_id)
+rtstream.enable_alert(alert_id)
+```
+
+- The payload's `data` has `notification_id`, `alert_id`, `event_id`, `label`, `score`, `threshold`, `start` and `end`. Deduplicate on `notification_id`.
+- Each window is judged on its own frames. Audio, history and intent can't be checked.
+- A stream holds at most 64 enabled alerts. One more returns `409`.
+- Every evaluated window is billed, whether or not it notifies. Disable alerts you don't need.
+- Use an index alert when you also need scene descriptions or search.
 
 ---
 

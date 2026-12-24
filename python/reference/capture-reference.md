@@ -338,14 +338,16 @@ The client runs on the user's machine and handles permissions, channel discovery
 ```python
 from videodb.capture import CaptureClient
 
-client = CaptureClient(client_token=token)
+client = CaptureClient(client_token=token, client_name="my-app")
 ```
+
+`client_name` (`videodb>=0.5.5`) names your app. Keep it the same across releases: after a restart, the client only finds recordings made under that name.
 
 ### CaptureClient Methods
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `await client.request_permission(type)` | `None` | Request device permission (`"microphone"`, `"screen_capture"`) |
+| `await client.request_permission(type)` | `bool` | Request device permission (`"microphone"`, `"screen_capture"`). `False` when the user refused (`videodb>=0.5.5`). Microphone-only recording needs no screen permission |
 | `await client.list_channels()` | `Channels` | Discover available audio/video channels |
 | `await client.start_session(capture_session_id, channels, resolution=None)` | `dict` | Start a live session. Returns once recording begins; wait for the `recording-live` event before using the live streams |
 | `await client.stop_session()` | `None` | Stop the live session |
@@ -357,7 +359,7 @@ Added in `videodb>=0.5.5`:
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `await client.start_recording(owner=, collection_id=, upload_token=, channels=, resolution=None)` | `dict` | Record without a live session. Returns `recordingId` |
-| `await client.stop_recording()` | `dict` | Stop that recording. The video is not ready yet |
+| `await client.stop_recording()` | `dict` | Stop that recording. `status` is `"ready"`, or `"cancelled"` when nothing was recorded. The video is not ready yet |
 | `await client.wait_for_processing(recording_id=None, session_id=None, timeout=900)` | `dict` | Wait for the video. `result["videoId"]` is the VideoDB video |
 | `await client.list_recordings(owner)` | `list` | Recordings not yet delivered, for example after a restart. Resumes their delivery |
 | `await client.relay_recording(recording_id, upload_token, owner=None)` | `dict` | Send a fresh token for one recording |
@@ -368,8 +370,12 @@ Added in `videodb>=0.5.5`:
 | `await client.get_notices()` | `dict` | Active recording notices, under `"notices"` |
 | `await client.get_capabilities()` | `dict` | What this recorder supports, such as `resolutions` and `instantStart` |
 | `await client.get_permission_status(kind)` | `str` | Permission state without showing the system dialog |
+| `await client.get_audio_activity()` | `dict` | Seconds of quiet per recorded source, under `"mic"` and `"systemAudio"` |
+| `await client.get_mic_holders()` | `dict` | Apps using the microphone and camera. The first call returns `available: False`, so call again after about 2 seconds |
 
-`CaptureClient(get_recorder_token=fn)` takes an async function that returns a newly issued recorder token whenever the recorder asks for one.
+`CaptureClient(client_name="my-app", get_recorder_token=fn)` takes an async function that returns a newly issued recorder token whenever the recorder asks for one.
+
+A refused command raises `CaptureCommandError` with a `code`: `INSUFFICIENT_STORAGE`, `INSUFFICIENT_BATTERY`, `INVALID_RESOLUTION`, `NETWORK_ERROR`, `NATIVE_START_FAILED`, `CAPTURE_INTERRUPTED` (stopped while starting), `RECORDING_BUSY` or `TOKEN_REFRESH_FAILED`.
 
 ### Request Permissions
 
@@ -408,7 +414,7 @@ async for ev in client.events():
 | Event | Meaning |
 |-------|---------|
 | `recording-live` | The live streams are ready (`videodb>=0.5.5`). Start does not mean live |
-| `recording-notice` | A condition to show the user. `payload["code"]` is `LOW_STORAGE`, `STORAGE_STOPPED`, `MIC_SILENT`, `AUDIO_IDLE` or `LIVE_UNAVAILABLE`; `payload["active"]` is `False` when it clears |
+| `recording-notice` | A condition to show the user. `payload["code"]` is `LOW_STORAGE`, `STORAGE_STOPPED`, `LOW_BATTERY`, `BATTERY_STOPPED`, `SYSTEM_OVERLOADED`, `MIC_SILENT`, `AUDIO_IDLE`, `LIVE_UNAVAILABLE` or a newer value; `payload["active"]` is `False` when it clears |
 | `meeting-detected` / `meeting-ended` | A camera is in use or another app has used a microphone for 10 seconds, or both stopped for 15 seconds. Microphone detection needs macOS 14+ or Windows |
 | `processing-progress` | `percent` and `etaSeconds` while the video is prepared |
 | `processing-complete` | The video is ready: `payload["result"]["videoId"]` |
@@ -421,7 +427,7 @@ No RTStreams and no live AI. The result is a VideoDB video you index afterwards.
 ```python
 from videodb.capture import CaptureClient, AudioChannel
 
-client = CaptureClient()
+client = CaptureClient(client_name="my-app")
 channels = await client.list_channels()
 
 started = await client.start_recording(
@@ -432,9 +438,10 @@ started = await client.start_recording(
 )
 
 # Later
-await client.stop_recording()
-done = await client.wait_for_processing(recording_id=started["recordingId"])
-video_id = done["result"]["videoId"]
+stopped = await client.stop_recording()
+if stopped["status"] == "ready":
+    done = await client.wait_for_processing(recording_id=started["recordingId"])
+    video_id = done["result"]["videoId"]
 await client.shutdown()
 ```
 
