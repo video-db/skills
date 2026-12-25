@@ -18,6 +18,7 @@ Based on [docs.videodb.io](https://docs.videodb.io/pages/ingest/live-streams/rea
 - RTStreamSceneIndex (v1)
 - Events
 - Alerts (create, list, enable, disable, delivery)
+- Direct Alerts (no understanding or index)
 - WebSocket Integration
 - Complete Workflow
 
@@ -114,7 +115,7 @@ for rts in rtstreams:
 | `rtstream.list_scene_indexes()` | `List[RTStreamSceneIndex]` | **(v1)** List all scene indexes on the stream |
 | `rtstream.get_scene_index(index_id)` | `RTStreamSceneIndex` | **(v1)** Get a specific scene index |
 | `rtstream.search(query, ...)` | `RTStreamSearchResult` | Search indexed content |
-| `rtstream.start_transcript(ws_connection_id, engine, language)` | `dict` | Start live transcription; `language` is an ISO 639-1 code (`videodb>=0.5.3`), omit to auto-detect |
+| `rtstream.start_transcript(ws_connection_id, engine, language, language_code, model_name, speaker_labels, max_speakers, keyterms)` | `dict` | Start live transcription. `language_code` is an ISO 639-1 code, omit to auto-detect. `model_name` is `"standard"` or `"pro"`. See [Transcription](#transcription) for the options and the SDK version each needs |
 | `rtstream.get_transcript(page, page_size, start, end, since)` | `dict` | Get transcript pages |
 | `rtstream.stop_transcript(engine)` | `dict` | Stop transcription |
 
@@ -411,7 +412,16 @@ Real-time transcription via WebSocket:
 rtstream.start_transcript(
     ws_connection_id=ws_id,
     engine=None,  # optional, defaults to "assemblyai"
-    language="es",  # optional ISO 639-1 code (videodb>=0.5.3); omit to auto-detect
+    language_code="es",  # optional ISO 639-1 code; omit to auto-detect
+)
+
+# More accurate model, speakers labelled, names spelled as given
+rtstream.start_transcript(
+    language_code="es",
+    model_name="pro",          # "standard" (default) or "pro"
+    speaker_labels=True,       # each record and word carries `speaker` ("A", "B", ...)
+    max_speakers=5,            # 1-10, needs speaker_labels
+    keyterms=["Pedraz", "Biedma", "AEMET"],  # needs model_name="pro"
 )
 
 # Get transcript pages (with optional filters)
@@ -427,6 +437,15 @@ transcript = rtstream.get_transcript(
 # Stop transcription
 rtstream.stop_transcript(engine=None)
 ```
+
+| Option | Needs | Notes |
+|--------|-------|-------|
+| `language` | `videodb>=0.5.3` | Older name for `language_code`. Passing both with different values raises `ValueError` |
+| `language_code`, `model_name`, `speaker_labels`, `max_speakers` | `videodb>=0.5.4` | Speaker labels work on `pro`, and on `standard` for en, es, fr, de, pt, it or no language |
+| `keyterms` | `videodb>=0.5.5` | Up to 100 strings of at most 50 characters. Only with `model_name="pro"`. No extra charge |
+
+To change the model, speaker labels or key terms on a running transcription, call `rtstream.stop_transcript()` and start it again. Starting with different options while it runs returns an error.
+
 
 Transcript results arrive on the `transcript` WebSocket channel.
 
@@ -567,7 +586,7 @@ alert_id = scene_index.create_alert(
 )
 ```
 
-**Note:** `callback_url` is required. Pass an empty string `""` if only using WebSocket delivery.
+**Note:** `callback_url` is required. On a v1 scene index you can pass an empty string `""` for WebSocket delivery only. A v2 `RTStreamIndex` needs a real public URL.
 
 ### Managing Alerts
 
@@ -616,6 +635,40 @@ scene_index.enable_alert(alert_id)
   "player_url": "https://console.videodb.io/player?url=..."
 }
 ```
+
+---
+
+## Direct Alerts
+
+Watch a stream for one event with no understanding or index. Needs `videodb>=0.5.5`.
+
+```python
+event_id = conn.create_event(
+    event_prompt="A person is visible inside the doorway on the right.",  # true or false
+    label="doorway_occupied",
+)
+
+alert_id = rtstream.create_alert(
+    event_id=event_id,
+    callback_url="https://your-backend.com/alerts",  # required, public https
+    ws_connection_id=ws_id,                    # optional
+    segmentation={"type": "time", "window": "5s"},  # 2 to 60 seconds
+    sampling={"frame_count": 5},               # 1 to 5 frames per window
+    threshold=50,                              # score 0-100 that counts as a match
+    cooldown_seconds=30,                       # minimum gap between notifications
+)
+
+alert = rtstream.get_alert(alert_id)           # status, runtime_status, health
+rtstream.list_alerts()
+rtstream.disable_alert(alert_id)
+rtstream.enable_alert(alert_id)
+```
+
+- The payload's `data` has `notification_id`, `alert_id`, `event_id`, `label`, `score`, `threshold`, `start` and `end`. Deduplicate on `notification_id`.
+- Each window is judged on its own frames. Audio, history and intent can't be checked.
+- A stream holds at most 64 enabled alerts. One more returns `409`.
+- Every evaluated window is billed, whether or not it notifies. Disable alerts you don't need.
+- Use an index alert when you also need scene descriptions or search.
 
 ---
 
