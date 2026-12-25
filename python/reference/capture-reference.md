@@ -338,7 +338,7 @@ The client runs on the user's machine and handles permissions, channel discovery
 ```python
 from videodb.capture import CaptureClient
 
-client = CaptureClient(client_token=token, client_name="my-app")
+client = CaptureClient(client_token=token, client_name="my-app", get_recorder_token=get_recorder_token)
 ```
 
 `client_name` (`videodb>=0.5.5`) names your app. Keep it the same across releases: after a restart, the client only finds recordings made under that name.
@@ -349,9 +349,9 @@ client = CaptureClient(client_token=token, client_name="my-app")
 |--------|---------|-------------|
 | `await client.request_permission(type)` | `bool` | Request device permission (`"microphone"`, `"screen_capture"`). `False` when the user refused (`videodb>=0.5.5`). Microphone-only recording needs no screen permission |
 | `await client.list_channels()` | `Channels` | Discover available audio/video channels |
-| `await client.start_session(capture_session_id, channels, resolution=None)` | `dict` | Start a live session. Returns once recording begins; wait for the `recording-live` event before using the live streams |
+| `await client.start_session(capture_session_id, channels, resolution=None)` | `dict` | Start a live session with one display or window plus audio, or audio only. The result has `delivery`, see [Choose what to keep](#choose-what-to-keep) |
 | `await client.stop_session()` | `None` | Stop the live session |
-| `await client.shutdown(wait_for_processing=True, timeout=900)` | `None` | Stop capture and wait for the video to finish processing. Pass `wait_for_processing=False` to exit sooner |
+| `await client.shutdown(wait_for_processing=None, timeout=900)` | `None` | Stop capture. If there is a video, wait for it to finish processing. A failed delivery gives a warning. Pass `True` to get an error instead, or `False` to exit sooner |
 | `client.events()` | async iterator | Client events. Each is a dict with `"event"` and `"payload"` |
 
 Added in `videodb>=0.5.5`:
@@ -373,9 +373,9 @@ Added in `videodb>=0.5.5`:
 | `await client.get_audio_activity()` | `dict` | Seconds of quiet per recorded source, under `"mic"` and `"systemAudio"` |
 | `await client.get_mic_holders()` | `dict` | Apps using the microphone and camera. The first call returns `available: False`, so call again after about 2 seconds |
 
-`CaptureClient(client_name="my-app", get_recorder_token=fn)` takes an async function that returns a newly issued recorder token whenever the recorder asks for one.
+`CaptureClient(client_name="my-app", get_recorder_token=fn)` takes an async function that returns a newly issued token whenever the recorder asks for one. A live session with every channel stored always needs one after the stop, or its video is not delivered. For live sessions the request has `sessionId`: return `conn.generate_client_token()` from your backend. Otherwise it has `owner` and `collectionId`: return `conn.generate_recorder_token(...)["token"]`.
 
-A refused command raises `CaptureCommandError` with a `code`: `INSUFFICIENT_STORAGE`, `INSUFFICIENT_BATTERY`, `INVALID_RESOLUTION`, `NETWORK_ERROR`, `NATIVE_START_FAILED`, `CAPTURE_INTERRUPTED` (stopped while starting), `RECORDING_BUSY` or `TOKEN_REFRESH_FAILED`.
+A refused command raises `CaptureCommandError` with a `code`: `LOCAL_CHANNELS_UNSUPPORTED` (several displays, or a camera), `BUSY`, `INSUFFICIENT_STORAGE`, `INSUFFICIENT_BATTERY`, `INVALID_RESOLUTION`, `NETWORK_ERROR`, `NATIVE_START_FAILED`, `CAPTURE_INTERRUPTED` (stopped while starting), `RECORDING_BUSY` or `TOKEN_REFRESH_FAILED`.
 
 ### Request Permissions
 
@@ -388,6 +388,8 @@ await client.request_permission("screen_capture")
 
 ```python
 selected_channels = [c for c in [mic, display, system_audio] if c]
+for channel in selected_channels:
+    channel.store = True  # Set this if you want the recording later
 if display:
     display.is_primary = True
 await client.start_session(
@@ -500,7 +502,19 @@ system_audio = channels.system_audio.default
 | `ch.name` | `str` | Human-readable channel name |
 | `ch.store` | `bool` | Whether to persist the recording (set to `True` to save) |
 
-Without `store = True`, streams are processed in real-time but not saved.
+### Choose what to keep
+
+Set `store = True` if you want the recording later. It is off by default. From `videodb>=0.5.5`:
+
+| Channels stored | `delivery` | Result |
+|-----------------|------------|--------|
+| All | `recorder` | One video after the stop. Recording starts at once, and `recording-live` says when the live streams are ready |
+| Some | `server` | VideoDB keeps only the stored channels |
+| None | `none` | Live streams only. Nothing is kept |
+
+With `server` and `none`, `start_session()` returns once the live streams are ready, which can take a few minutes. There is no `recording-live` and no recording notice.
+
+If the screen is captured but not stored, there is no exported video, even when audio is stored.
 
 ---
 
