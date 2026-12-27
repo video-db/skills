@@ -284,7 +284,7 @@ ws_id = ws.connection_id
 |--------|---------|-------------|
 | `conn.create_capture_session(end_user_id, collection_id, ws_connection_id, metadata)` | `CaptureSession` | Create a new capture session |
 | `conn.get_capture_session(capture_session_id)` | `CaptureSession` | Retrieve an existing capture session |
-| `conn.generate_client_token()` | `str` | Generate a client-side authentication token |
+| `conn.generate_client_token(expires_in=86400, user_id=None)` | `str` | Generate a client-side authentication token. Pass the session's `end_user_id` as `user_id` |
 
 ### Create a Capture Session
 
@@ -317,8 +317,10 @@ print(f"Session ID: {session.id}")
 ### Generate a Client Token
 
 ```python
-token = conn.generate_client_token()
+token = conn.generate_client_token(user_id="user-123")  # same user as the session's end_user_id
 ```
+
+If every channel is stored and the token names a different user, or none, the start fails with 403.
 
 ### Generate a Recorder Token
 
@@ -373,7 +375,7 @@ Added in `videodb>=0.5.5`:
 | `await client.get_audio_activity()` | `dict` | Seconds of quiet per recorded source, under `"mic"` and `"systemAudio"` |
 | `await client.get_mic_holders()` | `dict` | Apps using the microphone and camera. The first call returns `available: False`, so call again after about 2 seconds |
 
-`CaptureClient(client_name="my-app", get_recorder_token=fn)` takes an async function that returns a newly issued token whenever the recorder asks for one. A live session with every channel stored always needs one after the stop, or its video is not delivered. For live sessions the request has `sessionId`: return `conn.generate_client_token()` from your backend. Otherwise it has `owner` and `collectionId`: return `conn.generate_recorder_token(...)["token"]`.
+`CaptureClient(client_name="my-app", get_recorder_token=fn)` takes an async function that returns a newly issued token whenever the recorder asks for one. A live session with every channel stored always needs one after the stop, or its video is not delivered. For live sessions the request has `sessionId`: return `conn.generate_client_token(user_id=...)` from your backend, with the session's `end_user_id`. Otherwise it has `owner` and `collectionId`: return `conn.generate_recorder_token(...)["token"]`. Unfinished recordings from earlier runs ask too, so return `None` for a recording that isn't this user's.
 
 A refused command raises `CaptureCommandError` with a `code`: `LOCAL_CHANNELS_UNSUPPORTED` (several displays, or a camera), `BUSY`, `INSUFFICIENT_STORAGE`, `INSUFFICIENT_BATTERY`, `INVALID_RESOLUTION`, `NETWORK_ERROR`, `NATIVE_START_FAILED`, `CAPTURE_INTERRUPTED` (stopped while starting), `RECORDING_BUSY` or `TOKEN_REFRESH_FAILED`.
 
