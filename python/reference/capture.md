@@ -10,7 +10,7 @@
 
 ## Overview
 
-VideoDB Capture enables real-time screen and audio recording with AI processing. Desktop capture runs on **macOS** and **Windows**.
+VideoDB Capture enables real-time screen and audio recording with AI processing. Desktop capture runs on **macOS 13+**, **Windows x64** and **Linux x64** (preview: Ubuntu 22.04+ with PipeWire and a ScreenCast desktop portal).
 
 For code-level details (SDK methods, event structures, AI pipelines), see [capture-reference.md](capture-reference.md).
 
@@ -34,11 +34,11 @@ No webhooks or polling required. WebSocket delivers all events including session
 
 3. **Create a capture session** and generate a client token for the desktop client.
 
-4. **Initialize CaptureClient** with the token. Request permissions for microphone and screen capture.
+4. **Initialize CaptureClient** with the token and `get_recorder_token`, a function that returns a fresh token. The video needs one after the stop. Request permissions for microphone and screen capture.
 
-5. **List and select channels** (mic, display, system_audio). Set `store = True` on channels you want to persist as a video.
+5. **List and select channels** (mic, display, system_audio). Pick one display. Set `store = True` on every channel if you want the video later. With `store` off, nothing is kept.
 
-6. **Start the session** with selected channels.
+6. **Start the session** with selected channels. With every channel stored, `start_session()` returns as soon as recording begins and the live streams attach a moment later (`videodb>=0.5.5`).
 
 7. **Wait for session active** by reading events until you see `capture_session.active`. This event contains the `rtstreams` array. Save session info (session ID, RTStream IDs) to a file (e.g. `/tmp/videodb_capture_info.json`) so other scripts can read it.
 
@@ -52,9 +52,9 @@ No webhooks or polling required. WebSocket delivers all events including session
     - Trigger alerts when specific keywords appear in `transcript`
     - Track application usage from screen descriptions
 
-11. **Stop capture** when done — send SIGTERM to the capture process. It should call `client.stop_capture()` and `client.shutdown()` in its signal handler.
+11. **Stop capture** when done — send SIGTERM to the capture process. It should call `client.stop_session()` and `client.shutdown()` in its signal handler.
 
-12. **Wait for export** by reading events until you see `capture_session.exported`. This event contains `exported_video_id`, `stream_url`, and `player_url`. This may take several seconds after stopping capture.
+12. **Wait for export**, if you stored the channels, by reading events until you see `capture_session.exported`. This event contains `exported_video_id`, `stream_url`, and `player_url`. This may take several seconds after stopping capture.
 
 13. **Stop WebSocket listener** after receiving the export event. Use `kill $(cat /tmp/videodb_ws_pid)` to cleanly terminate it.
 
@@ -64,7 +64,7 @@ No webhooks or polling required. WebSocket delivers all events including session
 
 Proper shutdown order is important to ensure all events are captured:
 
-1. **Stop the capture session** — `client.stop_capture()` then `client.shutdown()`
+1. **Stop the capture session** — `client.stop_session()` then `client.shutdown()`. From `videodb>=0.5.5`, `shutdown()` waits up to 15 minutes if there is a video to process; pass `wait_for_processing=False` to exit sooner
 2. **Wait for export event** — poll `/tmp/videodb_events.jsonl` for `capture_session.exported`
 3. **Stop the WebSocket listener** — `kill $(cat /tmp/videodb_ws_pid)`
 

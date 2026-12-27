@@ -105,8 +105,14 @@ Note `{"type": "time", "window": "10s"}` — the window is a **string with a uni
 
 ```python
 event_id = conn.create_event(event_prompt="A person enters the doorway", label="person_entered")
-alert_id = index.create_alert(event_id=event_id, callback_url="", ws_connection_id=ws_id)
+alert_id = index.create_alert(
+    event_id=event_id,
+    callback_url="https://your-backend.com/alerts",  # required, public https
+    ws_connection_id=ws_id,  # optional
+)
 ```
+
+To watch for one event without an index, use `rtstream.create_alert()`. See Direct Alerts in [rtstream-reference.md](rtstream-reference.md).
 
 ### Method naming
 
