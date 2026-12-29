@@ -89,7 +89,7 @@ The `>=0.5.0` pin matters — the understand/index/ask/aggregate APIs do not exi
 
 ### 2. Configure API key
 
-Ask the user to add their key to the project's `.env` themselves (free at https://console.videodb.io, $20 of free credits, no credit card):
+Ask the user to add their key to the project's `.env` themselves (free to start at https://console.videodb.io, no credit card needed):
 
 - `VIDEO_DB_API_KEY=<their key>` in `.env`, and `.env` listed in `.gitignore` (add that line yourself).
 - `export VIDEO_DB_API_KEY=<their key>` in the terminal also works.

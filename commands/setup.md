@@ -12,7 +12,7 @@ Connector, no key: if a VideoDB `authenticate` tool is present, call it and give
 
 SDK, only when chosen or needed:
 
-Python SDK, following the Setup section of the `videodb` skill (`${CLAUDE_PLUGIN_ROOT}/python/SKILL.md`): install it with `pip install "videodb[capture]>=0.5.0" python-dotenv` (without the capture extra if that fails on Linux). Ask the user to add `VIDEO_DB_API_KEY=<their key>` to the project's `.env` themselves (free at https://console.videodb.io, $20 of free credits, no credit card), and make sure `.env` is gitignored. Never ask for the key in chat and never read it back. If a key appears in the chat, tell the user to rotate it.
+Python SDK, following the Setup section of the `videodb` skill (`${CLAUDE_PLUGIN_ROOT}/python/SKILL.md`): install it with `pip install "videodb[capture]>=0.5.0" python-dotenv` (without the capture extra if that fails on Linux). Ask the user to add `VIDEO_DB_API_KEY=<their key>` to the project's `.env` themselves (free to start at https://console.videodb.io, no credit card needed), and make sure `.env` is gitignored. Never ask for the key in chat and never read it back. If a key appears in the chat, tell the user to rotate it.
 Then verify what was set up: if MCP tools are present, call `list_collections`; for the SDK, run a short inline Python that connects and prints the number of videos in the default collection.
 
 Report what works and what is still missing in three lines or fewer.
